@@ -1,0 +1,165 @@
+<!-- View Cart -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>view Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+    
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav {
+      margin: 10px 0;
+    }
+
+    nav a {
+      color: #dce2e6;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      background: #e8491d;
+      color: #ffffff;
+    }
+    
+        main {
+            width: 90%;
+            margin: 20px auto;
+        }
+    
+        h2 {
+            text-align: center;
+        }
+    
+        #cartItems {
+            margin-top: 20px;
+        }
+    
+        #totalPrice {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    
+        #checkout {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    
+        #checkout:hover {
+            background: #218838;
+        }
+        .viewCart {
+            position: relative;
+            float: right;
+            margin-right: 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+
+        }
+    
+
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 20px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+ </head>
+ <body>
+   <header>
+     <h1>Welcome to Our E-commerce Site</h1>
+     <nav>
+      <a href="home.html">Home</a>
+      <a href="ecomprouct.html">Products</a>
+      <a href="ecom.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="viewchart.html" id="viewCart">View Cart</a>
+    </nav>
+   </header>
+   <main>
+     <h2>Cart Items</h2>
+     <div id="cartItems"></div>
+     <p id="totalPrice"></p>
+     <button id="checkout"></button>
+   </main>
+   <footer>
+     <p>&copy; 2025 E-commerce Site</p>
+   </footer>
+   <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const cartItemsDiv = document.getElementById('cartItems');
+  const totalPriceP = document.getElementById('totalPrice');
+  const checkoutButton = document.getElementById('checkout');
+
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+  } else {
+    cart.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.innerHTML = `
+        <p>${item.name} - $${item.price.toFixed(2)}
+        <button onclick="removeItem(${index})">Remove</button></p>
+      `;
+      cartItemsDiv.appendChild(div);
+      total += item.price;
+    });
+  }
+
+  totalPriceP.textContent = `Total: $${total.toFixed(2)}`;
+
+  window.removeItem = function(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    location.reload(); // refresh to update display
+  }
+
+  checkoutButton.textContent = 'Checkout';
+  checkoutButton.addEventListener('click', () => {
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+    } else {
+      alert(`Proceeding to checkout. Total: $${total.toFixed(2)}`);
+      localStorage.removeItem('cart'); // clear cart after checkout
+      location.reload();
+    }
+  });
+});
+</script>
+
+
+   
+ </body>
+ </html>
